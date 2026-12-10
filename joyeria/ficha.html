@@ -3,20 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#141118" />
-  <title>Ficha Digital · Me Mata Limón!</title>
+  <meta name="theme-color" content="#9B6BBE" />
+  <title>Ficha de Identificación · Me Mata Limón!</title>
   <style>
     :root {
-      --bg: #121016;
-      --card: #1c1824;
-      --border: #2e273b;
-      --text: #f5f2fa;
-      --muted: #a79bb8;
-      --accent: #9b6bbe;
-      --danger: #e05365;
-      --pet: #e59838;
-      --ok: #38b27c;
-      --wa: #25d366;
+      --bg: #F3EDF8;
+      --surface: #FFFFFF;
+      --surface-2: #F7F2FC;
+      --border: #D8C4EC;
+      --text: #2D1B3D;
+      --muted: #7A6A8C;
+      --accent: #9B6BBE;
+      --danger: #D9485F;
+      --pet: #D9822B;
+      --ok: #2E9E6B;
+      --wa: #1FAF54;
+      --radius: 18px;
+      --shadow: 0 6px 24px rgba(155, 107, 190, 0.14);
     }
 
     * { box-sizing: border-box; }
@@ -37,48 +40,68 @@
     .card {
       width: 100%;
       max-width: 460px;
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: var(--radius);
       padding: 20px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
     }
 
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      align-self: flex-start;
       padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       text-transform: uppercase;
     }
 
-    .badge.ice { background: rgba(224, 83, 101, 0.18); color: #ff7b8b; border: 1px solid rgba(224, 83, 101, 0.4); }
-    .badge.pet { background: rgba(229, 152, 56, 0.18); color: #ffbe6b; border: 1px solid rgba(229, 152, 56, 0.4); }
-    .badge.note { background: rgba(155, 107, 190, 0.2); color: #d3aff0; border: 1px solid rgba(155, 107, 190, 0.45); }
+    .badge.ice {
+      background: #FDECEF;
+      color: var(--danger);
+      border: 1px solid #F5C2CA;
+    }
+
+    .badge.pet {
+      background: #FFF4E6;
+      color: var(--pet);
+      border: 1px solid #F7D5AE;
+    }
 
     h1 {
       margin: 0;
       font-size: 1.45rem;
       line-height: 1.25;
+      color: var(--text);
     }
 
     .field {
-      background: rgba(255, 255, 255, 0.03);
+      background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 13px;
       padding: 11px 14px;
     }
 
     .field-label {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 0.5px;
       color: var(--muted);
@@ -87,7 +110,7 @@
     }
 
     .field-value {
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 600;
       line-height: 1.4;
       word-break: break-word;
@@ -96,11 +119,11 @@
     .blood-pill {
       display: inline-block;
       background: var(--danger);
-      color: #fff;
+      color: #FFFFFF;
       font-weight: 800;
       padding: 3px 10px;
       border-radius: 8px;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
     }
 
     .actions {
@@ -119,33 +142,31 @@
       padding: 13px 16px;
       border-radius: 14px;
       font-weight: 700;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       border: none;
       cursor: pointer;
       text-align: center;
     }
 
-    .btn-call { background: var(--ok); color: #0b2418; }
-    .btn-call-alt { background: #2a2436; color: var(--text); border: 1px solid var(--border); }
-    .btn-wa { background: var(--wa); color: #092112; }
-
-    .dedication-body {
-      font-size: 1.15rem;
-      line-height: 1.6;
-      white-space: pre-wrap;
-      padding: 8px 0;
+    .btn-call {
+      background: var(--ok);
+      color: #FFFFFF;
     }
 
-    .dedication-sign {
-      text-align: right;
-      font-style: italic;
-      color: #d3aff0;
-      font-weight: 600;
+    .btn-call-alt {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-wa {
+      background: var(--wa);
+      color: #FFFFFF;
     }
 
     footer {
       margin-top: 14px;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       color: var(--muted);
       text-align: center;
     }
@@ -155,7 +176,7 @@
   <main id="app" class="card">
     <div class="field-value">Cargando ficha...</div>
   </main>
-  <footer>Joyería Inteligente · Me Mata Limón!</footer>
+  <footer>Me Mata Limón! · Identificación QR</footer>
 
   <script>
     function decodePayload() {
@@ -165,15 +186,13 @@
       if (!raw) return null;
 
       try {
-        // Base64 URL-safe -> UTF-8 JSON
         let b64 = raw.replace(/-/g, "+").replace(/_/g, "/");
         while (b64.length % 4) b64 += "=";
         const binStr = atob(b64);
         const bytes = Uint8Array.from(binStr, c => c.charCodeAt(0));
-        const jsonStr = new TextDecoder().decode(bytes);
-        return JSON.parse(jsonStr);
+        return JSON.parse(new TextDecoder().decode(bytes));
       } catch (e) {
-        console.error("Error decodificando hash:", e);
+        console.error("Error decodificando datos:", e);
         return null;
       }
     }
@@ -219,23 +238,38 @@
       const container = document.getElementById("app");
       const data = decodePayload();
 
-      if (!data || !data.t) {
+if (!data || !data.t) {
         container.innerHTML = `
-          <span class="badge note">Sin datos</span>
-          <h1>Ficha no disponible</h1>
-          <p style="color:var(--muted); margin:0;">Escaneá nuevamente el código QR grabado en la pieza.</p>
+          <div class="top-bar">
+            <span class="badge pet">Grabados Personalizados</span>
+            <span class="brand-tag">Me Mata Limón!</span>
+          </div>
+          <h1>Chapitas y placas con QR</h1>
+          <div class="field">
+            <div class="field-label">¿Qué es esto?</div>
+            <div class="field-value">
+              Grabamos chapitas personalizadas con QR para emergencias médicas (ICE) y mascotas, para que al escanearlas se vean los datos clave y el contacto rápido.
+            </div>
+          </div>
+          <div class="actions">
+            <a class="btn btn-call" href="https://mematalimon.com.ar/?categoria=grabados%20personalizados" target="_blank" rel="noopener">
+              Ver chapitas personalizadas
+            </a>
+          </div>
         `;
         return;
       }
 
-      // CASO 1: EMERGENCIA MEDICA (ICE)
       if (data.t === "ice") {
         const p1 = cleanPhone(data.p1);
         const p2 = cleanPhone(data.p2);
         const wa1 = waPhone(data.p1);
 
         container.innerHTML = `
-          <span class="badge ice">Emergencia Médica · ICE</span>
+          <div class="top-bar">
+            <span class="badge ice">Emergencia Médica · ICE</span>
+            <span class="brand-tag">Me Mata Limón!</span>
+          </div>
           <h1>${escapeHtml(data.n || "Portador")}</h1>
 
           ${data.b ? `
@@ -265,20 +299,22 @@
 
         if (wa1) {
           document.getElementById("btnWaIce").addEventListener("click", () => {
-            sendWhatsAppWithGps(wa1, `Hola, encontré la identificación médica de ${data.n || "esta persona"} y necesito contactarte por una emergencia.`);
+            sendWhatsAppWithGps(wa1, `Hola, encontré la ficha médica de ${data.n || "esta persona"} y necesito contactarte por una emergencia.`);
           });
         }
         return;
       }
 
-      // CASO 2: MASCOTA PERDIDA
       if (data.t === "pet") {
         const p1 = cleanPhone(data.p1);
         const p2 = cleanPhone(data.p2);
         const wa1 = waPhone(data.p1);
 
         container.innerHTML = `
-          <span class="badge pet">Mascota Perdida</span>
+          <div class="top-bar">
+            <span class="badge pet">Mascota Perdida</span>
+            <span class="brand-tag">Me Mata Limón!</span>
+          </div>
           <h1>${escapeHtml(data.n || "Mascota")}</h1>
 
           ${data.m ? `
@@ -302,19 +338,10 @@
 
         if (wa1) {
           document.getElementById("btnWaPet").addEventListener("click", () => {
-            sendWhatsAppWithGps(wa1, `Hola, encontré a ${data.n || "tu mascota"} con su chapita QR.`);
+            sendWhatsAppWithGps(wa1, `Hola, encontré a ${data.n || "tu mascota"} con su identificación QR.`);
           });
         }
-        return;
       }
-
-      // CASO 3: DEDICATORIA
-      container.innerHTML = `
-        <span class="badge note">Mensaje Especial</span>
-        ${data.n ? `<h1>${escapeHtml(data.n)}</h1>` : ""}
-        <div class="dedication-body">${escapeHtml(data.m || "")}</div>
-        ${data.s ? `<div class="dedication-sign">— ${escapeHtml(data.s)}</div>` : ""}
-      `;
     }
 
     render();
