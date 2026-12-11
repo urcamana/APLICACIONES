@@ -91,20 +91,6 @@
       gap: 14px;
     }
 
-    .occ-pill {
-      display: inline-flex;
-      align-self: flex-start;
-      padding: 6px 13px;
-      border-radius: 999px;
-      background: #F0E6F7;
-      border: 1px solid var(--border);
-      color: var(--accent-2);
-      font-size: 0.76rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-    }
-
     h1 {
       margin: 0;
       font-size: 1.5rem;
@@ -217,14 +203,13 @@
         .replace(/"/g, "&quot;");
     }
 
-    function render() {
+function render() {
       const container = document.getElementById("app");
       const data = decodePayload();
 
-if (!data || (!data.m && !data.n)) {
+      if (!data || (!data.m && !data.n)) {
         applyBackground("general");
         container.innerHTML = `
-          <span class="occ-pill">Grabados Personalizados</span>
           <h1>Regalá una dedicatoria con QR</h1>
           <div class="message-box">Grabamos chapitas y piezas personalizadas con dedicatorias especiales para amor, aniversarios, cumpleaños, egresados y más.</div>
           <a class="btn-shop" href="https://mematalimon.com.ar/?categoria=grabados%20personalizados" target="_blank" rel="noopener">
@@ -235,10 +220,9 @@ if (!data || (!data.m && !data.n)) {
       }
 
       const occKey = String(data.o || "general").toLowerCase();
-      const label = applyBackground(occKey) || "Dedicatoria";
+      applyBackground(occKey);
 
       container.innerHTML = `
-        <span class="occ-pill">${escapeHtml(label)}</span>
         ${data.n ? `<h1>${escapeHtml(data.n)}</h1>` : ""}
         <div class="message-box">${escapeHtml(data.m || "")}</div>
         ${data.s ? `<div class="signature">— ${escapeHtml(data.s)}</div>` : ""}

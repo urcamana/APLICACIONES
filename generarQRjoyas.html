@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generador QR Joyería (#hash)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f0f8;
+      color: #2d1b3d;
+      margin: 0;
+      padding: 20px;
+    }
+    .box {
+      max-width: 580px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid #d8c4ec;
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 4px;
+    }
+    input, select, textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #c9b2e2;
+      font-size: 0.94rem;
+      font-family: inherit;
+    }
+    textarea { min-height: 80px; resize: vertical; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    button {
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      background: #9b6bbe;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .url-box {
+      background: #f7f2fc;
+      border: 1px dashed #b999dc;
+      border-radius: 10px;
+      padding: 10px;
+      font-family: monospace;
+      font-size: 0.78rem;
+      word-break: break-all;
+    }
+    .qr-out { text-align: center; padding-top: 6px; }
+    .qr-out img {
+      width: 240px;
+      height: 240px;
+      border: 1px solid #e5d8f3;
+      border-radius: 10px;
+      padding: 8px;
+      background: #fff;
+    }
+    .hidden { display: none; }
+    .hint { font-size: 0.78rem; color: #7a6a8c; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2 style="margin:0;">Generador QR · Joyería Inteligente</h2>
+
+    <div>
+      <label for="baseDir">Carpeta base donde están ficha.html y dedicatoria.html</label>
+      <input id="baseDir" type="text" value="https://aplicaciones.mematalimon.com.ar/joyeria/" />
+    </div>
+
+    <div>
+      <label for="caseType">Tipo de tarjeta</label>
+      <select id="caseType" onchange="renderForm()">
+        <option value="ice">1. Emergencia Médica (ICE) → ficha.html</option>
+        <option value="pet">2. Mascota Perdida → ficha.html</option>
+        <option value="note">3. Dedicatoria / Mensaje → dedicatoria.html</option>
+      </select>
+    </div>
+
+    <!-- Caso 1: ICE -->
+    <div id="formIce">
+      <div style="margin-bottom:10px;">
+        <label>Nombre y apellido</label>
+        <input id="iceName" type="text" placeholder="Ej: Juan Pérez" />
+      </div>
+      <div style="margin-bottom:10px;">
+        <label>Grupo sanguíneo y factor</label>
+        <input id="iceBlood" type="text" placeholder="Ej: O+" />
+      </div>
+      <div style="margin-bottom:10px;">
+        <label>Alergias / medicación clave</label>
+        <input id="iceMedical" type="text" placeholder="Ej: Alérgico a penicilina" />
+      </div>
+      <div style="margin-bottom:10px;">
+        <label>Dirección (opcional)</label>
+        <input id="iceAddress" type="text" placeholder="Ej: Av. San Martín 450" />
+      </div>
+      <div class="row2" style="margin-bottom:10px;">
+        <div>
+          <label>Contacto 1 (nombre)</label>
+          <input id="iceC1" type="text" placeholder="Ej: Laura" />
+        </div>
+        <div>
+          <label>Teléfono 1 (con código país)</label>
+          <input id="iceP1" type="text" placeholder="Ej: +5493751000000" />
+        </div>
+      </div>
+      <div class="row2">
+        <div>
+          <label>Contacto 2 (opcional)</label>
+          <input id="iceC2" type="text" placeholder="Ej: Marcos" />
+        </div>
+        <div>
+          <label>Teléfono 2 (opcional)</label>
+          <input id="iceP2" type="text" placeholder="Ej: +5493751111111" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Caso 2: Mascota -->
+    <div id="formPet" class="hidden">
+      <div style="margin-bottom:10px;">
+        <label>Nombre de la mascota</label>
+        <input id="petName" type="text" placeholder="Ej: Mora" />
+      </div>
+      <div style="margin-bottom:10px;">
+        <label>Aviso clave</label>
+        <input id="petNotice" type="text" placeholder="Ej: Muy tranquila, llamar al dueño" />
+      </div>
+      <div style="margin-bottom:10px;">
+        <label>Dirección (opcional)</label>
+        <input id="petAddress" type="text" placeholder="Ej: Barrio Centro 120" />
+      </div>
+      <div class="row2">
+        <div>
+          <label>Teléfono principal</label>
+          <input id="petP1" type="text" placeholder="Ej: +5493751000000" />
+        </div>
+        <div>
+          <label>Teléfono alternativo (opcional)</label>
+          <input id="petP2" type="text" placeholder="Ej: +5493751111111" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Caso 3: Dedicatoria -->
+    <div id="formNote" class="hidden">
+      <div style="margin-bottom:10px;">
+        <label>Motivo / Fecha especial (fondo .jpg)</label>
+        <select id="noteOccasion">
+          <option value="amor">Amor</option>
+          <option value="aniversario">Aniversario</option>
+          <option value="cumpleanos">Cumpleaños</option>
+          <option value="egresados">Egresados</option>
+          <option value="general">General</option>
+        </select>
+      </div>
+      <div style="margin-bottom:10px;">
+        <label>Título o para quién es (opcional)</label>
+        <input id="noteTitle" type="text" placeholder="Ej: Para vos" />
+      </div>
+      <div style="margin-bottom:10px;">
+        <label>Mensaje / dedicatoria</label>
+        <textarea id="noteText" placeholder="Escribí el mensaje..."></textarea>
+      </div>
+      <div>
+        <label>Firma o fecha (opcional)</label>
+        <input id="noteSign" type="text" placeholder="Ej: Te quiero · 2026" />
+      </div>
+    </div>
+
+    <button onclick="generateQr()">Generar enlace y QR</button>
+
+    <div id="outputArea" class="hidden">
+      <label>Enlace generado (podés abrirlo para previsualizar)</label>
+      <div id="generatedUrl" class="url-box"></div>
+      <div style="margin-top:8px;">
+        <a id="previewLink" href="#" target="_blank" rel="noopener" style="font-size:0.85rem; font-weight:700; color:#9b6bbe;">Abrir vista previa ↗</a>
+      </div>
+      <div class="qr-out">
+        <img id="qrImg" alt="Código QR" />
+        <div class="hint" id="charCount"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function renderForm() {
+      const t = document.getElementById("caseType").value;
+      document.getElementById("formIce").classList.toggle("hidden", t !== "ice");
+      document.getElementById("formPet").classList.toggle("hidden", t !== "pet");
+      document.getElementById("formNote").classList.toggle("hidden", t !== "note");
+    }
+
+    function encodePayload(obj) {
+      const jsonStr = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(jsonStr);
+      let binStr = "";
+      bytes.forEach(b => binStr += String.fromCharCode(b));
+      return btoa(binStr).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function generateQr() {
+      const rawBase = document.getElementById("baseDir").value.trim();
+      const base = rawBase.endsWith("/") ? rawBase : rawBase + "/";
+      const t = document.getElementById("caseType").value;
+      const v = (id) => document.getElementById(id).value.trim();
+      const payload = { t };
+
+      let targetPage = "ficha.html";
+
+      if (t === "ice") {
+        targetPage = "ficha.html";
+        if (v("iceName")) payload.n = v("iceName");
+        if (v("iceBlood")) payload.b = v("iceBlood");
+        if (v("iceMedical")) payload.m = v("iceMedical");
+        if (v("iceAddress")) payload.a = v("iceAddress");
+        if (v("iceC1")) payload.c1 = v("iceC1");
+        if (v("iceP1")) payload.p1 = v("iceP1");
+        if (v("iceC2")) payload.c2 = v("iceC2");
+        if (v("iceP2")) payload.p2 = v("iceP2");
+      } else if (t === "pet") {
+        targetPage = "ficha.html";
+        if (v("petName")) payload.n = v("petName");
+        if (v("petNotice")) payload.m = v("petNotice");
+        if (v("petAddress")) payload.a = v("petAddress");
+        if (v("petP1")) payload.p1 = v("petP1");
+        if (v("petP2")) payload.p2 = v("petP2");
+      } else {
+        targetPage = "dedicatoria.html";
+        payload.o = document.getElementById("noteOccasion").value;
+        if (v("noteTitle")) payload.n = v("noteTitle");
+        if (v("noteText")) payload.m = v("noteText");
+        if (v("noteSign")) payload.s = v("noteSign");
+      }
+
+      const encoded = encodePayload(payload);
+      const fullUrl = `${base}${targetPage}#d=${encoded}`;
+
+      document.getElementById("generatedUrl").textContent = fullUrl;
+      document.getElementById("previewLink").href = fullUrl;
+      document.getElementById("qrImg").src = `https://quickchart.io/qr?text=${encodeURIComponent(fullUrl)}&size=320&ecLevel=M&margin=2`;
+      document.getElementById("charCount").textContent = `Destino: ${targetPage} · Largo total: ${fullUrl.length} caracteres.`;
+      document.getElementById("outputArea").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
